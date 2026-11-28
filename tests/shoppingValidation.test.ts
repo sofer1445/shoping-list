@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { hasDuplicateItem, isDuplicateItemError, isValidQuantity, mergeAddedItem, parseBulkItems, prepareUniqueItems } from "../src/utils/shoppingValidation";
+import { hasDuplicateItem, isDuplicateItemError, isValidQuantity, mergeAddedItem, normalizeItemName, parseBulkItems, prepareUniqueItems } from "../src/utils/shoppingValidation";
 import { getFromLocalStorage, saveToLocalStorage } from "../src/utils/localStorageUtils";
 import { createSafeAuthStorage } from "../src/utils/safeAuthStorage";
+import { RecommendationSystem } from "../src/utils/RecommendationSystem";
 
 describe("shopping edge cases", () => {
   test("single add rejects an existing name including purchased items", () => {
@@ -12,6 +13,10 @@ describe("shopping edge cases", () => {
   });
   test("bulk duplicate comparison normalizes whitespace", () => {
     expect(parseBulkItems("נייר  טואלט", [{ name: " נייר טואלט " }]).duplicates).toBe(1);
+  });
+  test("item names with tabs and compatibility spaces share the same duplicate key", () => {
+    expect(normalizeItemName("\tחלב\t")).toBe("חלב");
+    expect(normalizeItemName("\u00A0חלב\u00A0")).toBe("חלב");
   });
   test("quantity must be a positive whole number", () => {
     for (const value of [0, -1, 1.5, NaN, Infinity]) expect(isValidQuantity(value)).toBe(false);
@@ -62,5 +67,13 @@ describe("shopping edge cases", () => {
     expect(storage.getItem("test-key")).toBe("test-value");
     storage.removeItem("test-key");
     expect(storage.getItem("test-key")).toBeNull();
+  });
+  test("malformed recommendation backups do not crash product suggestions", () => {
+    for (const stored of ["null", "[]", '{"חלב":null}', '{"חלב":{"לחם":{"count":"bad","lastPurchased":null}}}']) {
+      globalThis.localStorage = { getItem: () => stored, setItem: () => {} } as unknown as Storage;
+      const system = new RecommendationSystem();
+      expect(system.getRecommendations("חלב")).toEqual([]);
+      expect(system.getRecommendations("constructor")).toEqual([]);
+    }
   });
 });

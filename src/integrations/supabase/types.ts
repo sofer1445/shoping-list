@@ -397,6 +397,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      normalize_shopping_item_name: {
+        Args: { input_name: string }
+        Returns: string
+      }
       trigger_analytics_processing: {
         Args: { _user_id?: string }
         Returns: undefined
