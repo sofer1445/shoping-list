@@ -17,6 +17,8 @@
 
 # Follow-up flow sweep
 
+- [x] Fix mobile bulk-add button hidden below the sticky header and finish bar; isolated browser checks at 320×568, 360×720, 390×460 and 1280×1800 confirm reachable submission and three items read back. Real-account saving remains unverified because external authentication provides no test session.
+
 - [x] Confirm the reported focus compile crash is absent in the current preview.
 - [x] Audit every item-entry path, copy/restore flow, recommendations and analytics/database functions against duplicate prevention and recoverable errors.
 - [x] Extend shared protection to future copy and restore actions without changing historical records, permissions or settings.

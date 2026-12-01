@@ -8,6 +8,7 @@
 - Derive the shopping selection from the parent list ID and ignore stale fetch responses; opening or finishing a list must never implicitly create or select another list.
 - Keep auth callbacks synchronous and clear query caches on identity changes; nested auth calls can deadlock and stale caches can expose another account.
 - Layer dialogs above immersive shopping and their menus above dialogs; portal controls must remain visible and touch-accessible.
+- Keep item-entry forms in scrollable page content, outside sticky headers, and hide the floating finish action while adding; short mobile viewports must not trap the submit button.
 - Wrap authentication persistence with a safe storage adapter; blocked browser storage must not crash the application.
 - Route list duplication, buy-again and export through one copy helper; validate only the new copy and leave historical source rows unchanged.
 - Enforce future item-name uniqueness with an invoker validation trigger and per-list transaction lock; concurrent household writes must not bypass client-side checks or change RLS.

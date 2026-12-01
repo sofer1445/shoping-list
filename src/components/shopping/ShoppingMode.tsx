@@ -226,7 +226,7 @@ export const ShoppingMode = ({ listId, onSetListId, onBackToLists, onFinished }:
   return (
     <div className="pb-40 bg-background min-h-[100dvh]" dir="rtl">
       {/* Compact header */}
-      <div className="sticky top-16 z-20 bg-card px-5 py-3 border-b border-border">
+      <div className={cn("z-20 bg-card px-5 py-3 border-b border-border", !showAdd && "sticky top-16")}>
         <div className="flex items-center gap-2">
           <Button
             onClick={onBackToLists}
@@ -360,16 +360,14 @@ export const ShoppingMode = ({ listId, onSetListId, onBackToLists, onFinished }:
           </div>
         </div>
 
-        {showAdd && (
-          <div className="mt-2">
-            <AddItemForm onAdd={addItem} categories={categories} items={items} />
-          </div>
-        )}
       </div>
 
 
       {/* Content */}
       <div className="px-5 space-y-6 pt-5">
+        {showAdd && (
+          <AddItemForm onAdd={addItem} categories={categories} items={items} />
+        )}
 
         {(isOfflineMode || hasError) && (
           <div className="surface-card p-3 flex items-center justify-between gap-3" role="status">
@@ -419,7 +417,7 @@ export const ShoppingMode = ({ listId, onSetListId, onBackToLists, onFinished }:
       </div>
 
       {/* Floating finish bar */}
-      {total > 0 && (
+      {total > 0 && !showAdd && (
         <div
           className="fixed bottom-[76px] inset-x-0 z-40 px-4 pointer-events-none"
           style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
