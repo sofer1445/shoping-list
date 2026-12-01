@@ -23,6 +23,7 @@ export type Database = {
           permission: Database["public"]["Enums"]["share_permission"]
           shared_with: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -91,6 +92,7 @@ export type Database = {
           id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -120,6 +122,7 @@ export type Database = {
           name: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean | null
           archived_at?: string | null
@@ -202,6 +205,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean | null
           archived_at?: string | null
@@ -240,16 +244,17 @@ export type Database = {
           confidence_score: number
           created_at: string
           id: string
-          predicted_items: Json
+          predicted_items: NonNullable<Json>
           prediction_date: string
           prediction_period: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number
           created_at?: string
           id?: string
-          predicted_items: Json
+          predicted_items: NonNullable<Json>
           prediction_date?: string
           prediction_period: string
           user_id: string
@@ -258,7 +263,7 @@ export type Database = {
           confidence_score?: number
           created_at?: string
           id?: string
-          predicted_items?: Json
+          predicted_items?: NonNullable<Json>
           prediction_date?: string
           prediction_period?: string
           user_id?: string
@@ -273,6 +278,7 @@ export type Database = {
           timestamp: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: Database["public"]["Enums"]["activity_type"]
           details?: Json | null
@@ -318,6 +324,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           average_quantity?: number
           category: string
@@ -351,16 +358,17 @@ export type Database = {
           created_at: string
           id: string
           insights: Json | null
-          pattern_data: Json
+          pattern_data: NonNullable<Json>
           pattern_type: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           insights?: Json | null
-          pattern_data: Json
+          pattern_data: NonNullable<Json>
           pattern_type: string
           updated_at?: string
           user_id: string
@@ -369,7 +377,7 @@ export type Database = {
           created_at?: string
           id?: string
           insights?: Json | null
-          pattern_data?: Json
+          pattern_data?: NonNullable<Json>
           pattern_type?: string
           updated_at?: string
           user_id?: string
@@ -382,7 +390,7 @@ export type Database = {
     }
     Functions: {
       get_user_daily_activity: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           activity_count: number
           activity_type: Database["public"]["Enums"]["activity_type"]
