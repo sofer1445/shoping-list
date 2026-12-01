@@ -17,7 +17,8 @@
 
 # Follow-up flow sweep
 
-- [ ] Confirm the reported focus compile crash is absent in the current preview.
-- [ ] Audit every item-entry path, copy/restore flow, recommendations and analytics/database functions against duplicate prevention and recoverable errors.
-- [ ] Extend shared protection to future copy and restore actions without changing historical records, permissions or settings.
-- [ ] Run regression/browser checks and document remaining signed-in verification limits.
+- [x] Confirm the reported focus compile crash is absent in the current preview.
+- [x] Audit every item-entry path, copy/restore flow, recommendations and analytics/database functions against duplicate prevention and recoverable errors.
+- [x] Extend shared protection to future copy and restore actions without changing historical records, permissions or settings.
+- [x] Run regression/browser checks and document remaining signed-in verification limits.
+- [ ] Verify signed-in copy/restore and two-device simultaneous additions against real data: external authentication provides no test session.
